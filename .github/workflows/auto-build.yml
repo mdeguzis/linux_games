@@ -1,0 +1,27 @@
+name: Auto Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libsdl1.2-dev
+
+      - name: Extract source archive
+        run: |
+          tar -xzf ROTT_GIT.tar.gz
+
+      - name: Build project
+        working-directory: rott-1.1.2/rott
+        run: |
+          make clean
+          make
